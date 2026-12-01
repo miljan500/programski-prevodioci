@@ -8,7 +8,6 @@
 
 %line
 %column
-%debug
 
 %eofval{
 return new Yytoken( sym.EOF, null, yyline, yycolumn);

@@ -1,10 +1,5 @@
-program
-{
-    -- Ovo je komentar --
-    a : int;
-    b : char;
+--program--
 
-    a = 356;
-    b = 'c'
-}
-end
+main(x) => x;
+
+--end--
