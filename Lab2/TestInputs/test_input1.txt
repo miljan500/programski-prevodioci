@@ -1,5 +1,5 @@
---program--
+--test1--
 
 main(x) => x;
 
---end--
+--comment--
