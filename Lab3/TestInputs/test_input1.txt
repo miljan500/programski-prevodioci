@@ -1,0 +1,10 @@
+program
+{
+    -- This is a comment --
+    a : int;
+    b : char;
+
+    a = 356;
+    b = 'c'
+}
+end
