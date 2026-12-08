@@ -1,0 +1,156 @@
+// import section
+
+import java_cup.runtime.*;
+import java.io.*;
+
+parser code {:
+   public static void main( String[] args )
+   {
+      try
+      {
+         FileReader file = new FileReader( args[0] );
+         Scanner scanner = new MPLexer( file );
+         MPParser parser = new MPParser( scanner );
+         parser.parse();
+      }
+      catch( Exception e )
+      {
+         e.printStackTrace();
+      }
+   }
+:};
+
+
+// Terminals
+terminal PROGRAM, END;
+terminal INT, FLOAT, CHAR;
+terminal ID, CONST;
+terminal LEFTPAR, RIGHTPAR, LEFTBRACE, RIGHTBRACE;
+terminal COLON, ARROW, COMMA, ASSIGN, SEMICOLON;
+
+
+// Non terminals
+non terminal Program, Block, Declarations, Declaration;
+non terminal VariableDeclaration, FunctionDeclaration, Type;
+non terminal Parameters, Parameter, Statements, Assignment;
+non terminal Expression, FunctionCall, ArgumentsList;
+
+
+// Grammar
+Program ::= PROGRAM Block END
+            {:
+               System.out.println( "R1: Program ::= program Block end" );
+            :};
+
+Block ::= LEFTBRACE Declarations Statements RIGHTBRACE
+          {:
+             System.out.println( "R2: Block ::= { Declarations Statements }" );
+          :};
+
+Declarations ::= Declarations Declaration
+               {:
+                  System.out.println( "R3: Declarations ::= Declarations Declaration" );
+               :}
+             | Declaration
+               {:
+                  System.out.println( "R4: Declarations ::= Declaration" );
+               :}
+             ;
+
+Declaration ::= VariableDeclaration
+              {:
+                 System.out.println( "R5: Declaration ::= VariableDeclaration" );
+              :}
+            | FunctionDeclaration
+              {:
+                 System.out.println( "R6: Declaration ::= FunctionDeclaration" );
+              :}
+            ;
+
+VariableDeclaration ::= ID COLON Type SEMICOLON
+                      {:
+                         System.out.println( "R7: VariableDeclaration ::= ID : Type ;" );
+                      :};
+
+Type ::= INT
+         {:
+            System.out.println( "R8: Type ::= int" );
+         :}
+       | FLOAT
+         {:
+            System.out.println( "R9: Type ::= float" );
+         :}
+       | CHAR
+         {:
+            System.out.println( "R10: Type ::= char" );
+         :}
+       ;
+
+FunctionDeclaration ::= ID LEFTPAR Parameters RIGHTPAR ARROW Expression SEMICOLON
+                      {:
+                         System.out.println( "R11: FunctionDeclaration ::= ID ( Parameters ) => Expression ;" );
+                      :};
+
+Parameters ::= Parameters COMMA Parameter
+             {:
+                System.out.println( "R12: Parameters ::= Parameters , Parameter" );
+             :}
+           | Parameter
+             {:
+                System.out.println( "R13: Parameters ::= Parameter" );
+             :}
+           ;
+
+Parameter ::= ID COLON Type
+            {:
+               System.out.println( "R14: Parameter ::= ID : Type" );
+            :}
+          | ID COLON Type ASSIGN CONST
+            {:
+               System.out.println( "R15: Parameter ::= ID : Type = CONST" );
+            :}
+          ;
+
+Statements ::= Statements SEMICOLON Assignment
+             {:
+                System.out.println( "R16: Statements ::= Statements ; Assignment" );
+             :}
+           | Assignment
+             {:
+                System.out.println( "R17: Statements ::= Assignment" );
+             :}
+           ;
+
+Assignment ::= ID ASSIGN Expression
+             {:
+                System.out.println( "R18: Assignment ::= ID = Expression" );
+             :};
+
+Expression ::= CONST
+             {:
+                System.out.println( "R19: Expression ::= CONST" );
+             :}
+           | ID
+             {:
+                System.out.println( "R20: Expression ::= ID" );
+             :}
+           | FunctionCall
+             {:
+                System.out.println( "R21: Expression ::= FunctionCall" );
+             :}
+           ;
+
+FunctionCall ::= ID LEFTPAR ArgumentsList RIGHTPAR
+               {:
+                  System.out.println( "R22: FunctionCall ::= ID ( ArgumentsList )" );
+               :};
+
+ArgumentsList ::= ArgumentsList COMMA Expression
+                {:
+                   System.out.println( "R23: ArgumentsList ::= ArgumentsList , Expression" );
+                :}
+              | Expression
+                {:
+                   System.out.println( "R24: ArgumentsList ::= Expression" );
+                :}
+              ;
